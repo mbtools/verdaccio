@@ -6,7 +6,7 @@ symlink to this file. Humans are welcome to follow it too; where it repeats
 
 ## What this branch is
 
-`master` is the **9.x experimental** line: the monorepo that produces every
+`master` is the **9.x next** line: the monorepo that produces every
 `@verdaccio/*` internal package, the `@verdaccio/ui-theme` web UI, and the
 `verdaccio` binary in `packages/verdaccio`. It publishes under the npm tag
 `next-9` and the Docker tag `nightly-master`. The support table, npm tags, and
@@ -15,12 +15,12 @@ security policy in [SECURITY.md](./SECURITY.md).
 
 The other branches of this repository:
 
-| Branch   | Role                                                                                                      |
-| -------- | --------------------------------------------------------------------------------------------------------- |
-| `master` | 9.x experimental. Source of truth for all `@verdaccio/*` packages and the UI theme. New features go here. |
-| `6.x`    | Current stable `verdaccio` (npm `latest`). Bug fixes only. Its `@verdaccio/*` internals come from `8.x`.  |
-| `7.x`    | Next major binary (npm `next-7`). Its `@verdaccio/*` internals come from `master`.                        |
-| `8.x`    | Internal modules consumed by 6.x. Bug fixes only, no public `verdaccio` release.                          |
+| Branch   | Role                                                                                                     |
+| -------- | -------------------------------------------------------------------------------------------------------- |
+| `master` | 9.x next. Source of truth for all `@verdaccio/*` packages and the UI theme. New features go here.        |
+| `6.x`    | Current stable `verdaccio` (npm `latest`). Bug fixes only. Its `@verdaccio/*` internals come from `8.x`. |
+| `7.x`    | Next major binary (npm `next-7`). Its `@verdaccio/*` internals come from `master`.                       |
+| `8.x`    | Internal modules consumed by 6.x. Bug fixes only, no public `verdaccio` release.                         |
 
 Rules that follow from this layout:
 
@@ -52,7 +52,8 @@ unless noted. The request path is roughly `verdaccio` → `server` → `api`/`we
   user/login/token, stage, whoami, ping.
 - `packages/web` — web UI endpoints and middleware. `packages/plugins/ui-theme`
   and `packages/ui-components` — the React UI (`packages/ui-components` has
-  Storybook).
+  Storybook; after bumping `msw`, regenerate its worker with `npx msw init public`
+  and unregister the old one, see its README "Updating msw").
 - `packages/store` — storage orchestration: local packages, uplink merge,
   filter pipeline, stage storage. `packages/plugins/local-storage` — the default
   filesystem storage plugin (`@verdaccio/local-storage`).
@@ -64,8 +65,8 @@ unless noted. The request path is roughly `verdaccio` → `server` → `api`/`we
 - `packages/core/core` — shared utilities (`errorUtils`, `validationUtils`,
   `pkgUtils`, `searchUtils`, `streamUtils`, constants such as `HTTP_STATUS` and
   `API_ERROR`). `packages/core/types` — shared TypeScript types.
-  `packages/core/tarball`, `packages/core/url`, `packages/core/file-locking`,
-  `packages/core/i18n` — focused helpers.
+  `packages/core/tarball`, `packages/core/url`, `packages/core/file-locking` —
+  focused helpers.
 - `packages/middleware`, `packages/loaders` (plugin loading), `packages/logger`,
   `packages/hooks` (notifications), `packages/search`, `packages/signature`.
 - `packages/plugins/audit`, `packages/plugins/memory`,
@@ -107,15 +108,18 @@ packages: `pnpm local:publish:release`. `DEBUG=verdaccio:* pnpm test` enables
 the `debug` namespaces.
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, build and tests on
-Node.js 24 and 26, a Docker build, the CLI e2e matrix (npm 10–12, yarn modern
-3–4, pnpm 11–12, bun, deno) and the Cypress UI suite — but only on a ready PR
+Node.js 24 and 26, a Docker build, the CLI e2e matrix (npm 11–12, yarn modern
+3–4, pnpm 11–12, bun) and the Cypress UI suite — but only on a ready PR
 whose diff matches the workflow's `paths:` filter (`packages/**`, `tests/**`,
 `docker-examples/**`, `package.json`, `pnpm-workspace.yaml`,
 `vite.lib.config.mjs`, `.changeset/**`, or the workflow file itself); a
 docs-only or `.agents/`/`.claude/`-only PR triggers none of it. **CI does not
-run on draft PRs.** New third-party dependencies must be at least seven days old
-(`minimumReleaseAge` in `pnpm-workspace.yaml`); an install that fails on that
-rule is not a lockfile bug.
+run on draft PRs.** A push to `master` also runs every package's tests with
+coverage and publishes the HTML reports, as the last job of the run, to
+https://verdaccio.github.io/verdaccio/, which needs GitHub Pages set to deploy
+from GitHub Actions. New third-party dependencies must be at least seven days
+old (`minimumReleaseAge` in `pnpm-workspace.yaml`); an install that fails on
+that rule is not a lockfile bug.
 
 ## Never ignore test failures
 
@@ -201,7 +205,7 @@ needs it, never to the root unless it is tooling.
 ## Compatibility with package managers
 
 Verdaccio implements the npm registry API and is exercised by npm, pnpm, yarn
-(classic and modern), bun, and deno. Any change to a response body, status
+(classic and modern), and bun. Any change to a response body, status
 code, header, URL scheme, or authentication flow must match what
 registry.npmjs.org does and what those clients expect. When in doubt, read the
 npm CLI source (`npm/cli`) and the registry documentation before changing a
@@ -220,8 +224,8 @@ client depends on is still a contract.
   is one sentence. The changeset carries the user-facing detail; do not paste
   it into the body.
 - **Every PR carries labels**: exactly one release-line label, which is
-  `7.x branch (next)` for PRs against `master` (the label predates 9.x) and
-  `6.x branch (latest)` for `6.x`, plus one or more content labels (typically one
+  `7.x branch (stable)` for PRs against `master` (9.x ships through the 7 binary) and
+  `6.x branch (maintenance)` for `6.x`, plus one or more content labels (typically one
   to three). The
   [pr-labels](./.agents/skills/pr-labels/SKILL.md) skill has the taxonomy and
   worked examples; `gh label list --limit 300` is the current list, never
@@ -265,7 +269,7 @@ unless a maintainer has labelled the PR `skip changeset`.
   what registry operators read at upgrade time and the only place the change
   is explained for them. Lead with the user-visible effect in one sentence,
   for example `Fix the registry process crashing during concurrent tarball
-downloads.`, then explain it fully: what triggered it, what changed and
+  downloads.`, then explain it fully: what triggered it, what changed and
   how it behaves now, anything the operator must do (config, migration,
   version to upgrade from), and, for a bug, which versions were affected.
   Several paragraphs are fine when the change warrants them. No file list,

@@ -4,6 +4,7 @@ import createError from 'http-errors';
 import { HTTP_STATUS } from './constants';
 
 export const API_ERROR = {
+  INVALID_OLD_PASSWORD: 'invalid old password',
   PASSWORD_SHORT: 'The provided password does not pass the validation',
   MUST_BE_LOGGED: 'You must be logged in to publish packages.',
   PLUGIN_ERROR: 'bug in the auth plugin system',
@@ -46,6 +47,8 @@ export const API_ERROR = {
   SESSION_ID_REQUIRED: 'session id is required',
   SESSION_ID_INVALID: 'session id is invalid',
   SESSION_TOKEN_EXPIRED: 'session token expired',
+  INVALID_PACKAGE_SPEC: 'invalid package spec',
+  INVALID_UPLINK_KEYS_RESPONSE: 'invalid uplink keys response',
 };
 
 export const SUPPORT_ERRORS = {

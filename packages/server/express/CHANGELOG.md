@@ -1,5 +1,216 @@
 # @verdaccio/server
 
+## 9.0.0-next-9.47
+
+### Patch Changes
+
+- Updated dependencies [daaf8d6]
+- Updated dependencies [f062e3d]
+- Updated dependencies [58d039c]
+- Updated dependencies [b949b45]
+- Updated dependencies [f45b135]
+- Updated dependencies [f1673b5]
+  - verdaccio-audit@14.0.0-next-9.47
+  - @verdaccio/store@9.0.0-next-9.47
+  - @verdaccio/api@9.0.0-next-9.47
+  - @verdaccio/web@9.0.0-next-9.47
+  - @verdaccio/config@9.0.0-next-9.47
+  - @verdaccio/core@9.0.0-next-9.47
+  - @verdaccio/auth@9.0.0-next-9.47
+  - @verdaccio/loaders@9.0.0-next-9.47
+  - @verdaccio/middleware@9.0.0-next-9.47
+  - @verdaccio/logger@9.0.0-next-9.47
+
+## 9.0.0-next-9.46
+
+### Patch Changes
+
+- Updated dependencies [75616f2]
+- Updated dependencies [cb21f25]
+  - @verdaccio/middleware@9.0.0-next-9.46
+  - @verdaccio/store@9.0.0-next-9.46
+  - @verdaccio/api@9.0.0-next-9.46
+  - @verdaccio/auth@9.0.0-next-9.46
+  - @verdaccio/web@9.0.0-next-9.46
+  - @verdaccio/config@9.0.0-next-9.46
+  - @verdaccio/core@9.0.0-next-9.46
+  - @verdaccio/loaders@9.0.0-next-9.46
+  - verdaccio-audit@14.0.0-next-9.46
+  - @verdaccio/logger@9.0.0-next-9.46
+
+## 9.0.0-next-9.45
+
+### Patch Changes
+
+- Updated dependencies [8b3b1ad]
+- Updated dependencies [3239848]
+- Updated dependencies [486f40b]
+  - @verdaccio/store@9.0.0-next-9.45
+  - @verdaccio/api@9.0.0-next-9.45
+  - @verdaccio/web@9.0.0-next-9.45
+  - verdaccio-audit@14.0.0-next-9.45
+  - @verdaccio/config@9.0.0-next-9.45
+  - @verdaccio/core@9.0.0-next-9.45
+  - @verdaccio/auth@9.0.0-next-9.45
+  - @verdaccio/loaders@9.0.0-next-9.45
+  - @verdaccio/middleware@9.0.0-next-9.45
+  - @verdaccio/logger@9.0.0-next-9.45
+
+## 9.0.0-next-9.44
+
+### Patch Changes
+
+- Updated dependencies [7f75311]
+  - @verdaccio/config@9.0.0-next-9.44
+  - @verdaccio/store@9.0.0-next-9.44
+  - @verdaccio/web@9.0.0-next-9.44
+  - @verdaccio/api@9.0.0-next-9.44
+  - @verdaccio/auth@9.0.0-next-9.44
+  - @verdaccio/core@9.0.0-next-9.44
+  - @verdaccio/logger@9.0.0-next-9.44
+  - @verdaccio/middleware@9.0.0-next-9.44
+  - verdaccio-audit@14.0.0-next-9.44
+  - @verdaccio/loaders@9.0.0-next-9.44
+
+## 9.0.0-next-9.43
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+- Updated dependencies [4099f77]
+- Updated dependencies [8c56d8e]
+  - @verdaccio/api@9.0.0-next-9.43
+  - @verdaccio/config@9.0.0-next-9.43
+  - @verdaccio/core@9.0.0-next-9.43
+  - @verdaccio/middleware@9.0.0-next-9.43
+  - @verdaccio/store@9.0.0-next-9.43
+  - @verdaccio/web@9.0.0-next-9.43
+  - @verdaccio/auth@9.0.0-next-9.43
+  - @verdaccio/loaders@9.0.0-next-9.43
+  - verdaccio-audit@14.0.0-next-9.43
+  - @verdaccio/logger@9.0.0-next-9.43
+
+## 9.0.0-next-9.42
+
+### Patch Changes
+
+- Updated dependencies [1d1ba47]
+  - @verdaccio/core@9.0.0-next-9.42
+  - @verdaccio/api@9.0.0-next-9.42
+  - @verdaccio/auth@9.0.0-next-9.42
+  - @verdaccio/config@9.0.0-next-9.42
+  - @verdaccio/loaders@9.0.0-next-9.42
+  - @verdaccio/logger@9.0.0-next-9.42
+  - @verdaccio/middleware@9.0.0-next-9.42
+  - verdaccio-audit@14.0.0-next-9.42
+  - @verdaccio/store@9.0.0-next-9.42
+  - @verdaccio/web@9.0.0-next-9.42
+
+## 9.0.0-next-9.41
+
+### Minor Changes
+
+- d4a76b2: Let the binary that embeds `@verdaccio/server` set the version the web UI displays.
+  
+  The web UI footer and the `ui-options.js` payload took their `version` from the `@verdaccio/server` package itself. A distribution built on top of the 9.x modules, such as the `verdaccio` 7 package, reports its own version on the command line and in the startup log but the UI still showed the internal module version: `verdaccio@7.0.0` (and the `verdaccio/verdaccio:7` Docker image) displayed `9.0.0-next-9.40` in the bottom-right corner.
+  
+  `defineAPI(config, storage, options)` now accepts an optional `version` that overrides the value shown by the UI. When it is omitted the behaviour is unchanged and the `@verdaccio/server` version is used, so the `verdaccio` 9.x binary is not affected. The 7.x line passes its own package version once it picks up this release.
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.41
+  - @verdaccio/core@9.0.0-next-9.41
+  - @verdaccio/api@9.0.0-next-9.41
+  - @verdaccio/auth@9.0.0-next-9.41
+  - @verdaccio/loaders@9.0.0-next-9.41
+  - @verdaccio/middleware@9.0.0-next-9.41
+  - verdaccio-audit@14.0.0-next-9.41
+  - @verdaccio/store@9.0.0-next-9.41
+  - @verdaccio/web@9.0.0-next-9.41
+  - @verdaccio/logger@9.0.0-next-9.41
+
+## 9.0.0-next-9.40
+
+### Patch Changes
+
+- @verdaccio/web@9.0.0-next-9.40
+  - @verdaccio/config@9.0.0-next-9.40
+  - @verdaccio/core@9.0.0-next-9.40
+  - @verdaccio/api@9.0.0-next-9.40
+  - @verdaccio/auth@9.0.0-next-9.40
+  - @verdaccio/loaders@9.0.0-next-9.40
+  - @verdaccio/middleware@9.0.0-next-9.40
+  - verdaccio-audit@14.0.0-next-9.40
+  - @verdaccio/store@9.0.0-next-9.40
+  - @verdaccio/logger@9.0.0-next-9.40
+
+## 9.0.0-next-9.39
+
+### Patch Changes
+
+- Updated dependencies [eb0cb3d]
+  - @verdaccio/middleware@9.0.0-next-9.39
+  - @verdaccio/config@9.0.0-next-9.39
+  - @verdaccio/web@9.0.0-next-9.39
+  - @verdaccio/api@9.0.0-next-9.39
+  - @verdaccio/auth@9.0.0-next-9.39
+  - @verdaccio/core@9.0.0-next-9.39
+  - @verdaccio/logger@9.0.0-next-9.39
+  - verdaccio-audit@14.0.0-next-9.39
+  - @verdaccio/store@9.0.0-next-9.39
+  - @verdaccio/loaders@9.0.0-next-9.39
+
+## 9.0.0-next-9.38
+
+### Patch Changes
+
+- Updated dependencies [d8ff951]
+  - @verdaccio/config@9.0.0-next-9.38
+  - @verdaccio/web@9.0.0-next-9.38
+  - @verdaccio/api@9.0.0-next-9.38
+  - @verdaccio/auth@9.0.0-next-9.38
+  - @verdaccio/loaders@9.0.0-next-9.38
+  - @verdaccio/middleware@9.0.0-next-9.38
+  - verdaccio-audit@14.0.0-next-9.38
+  - @verdaccio/store@9.0.0-next-9.38
+  - @verdaccio/core@9.0.0-next-9.38
+  - @verdaccio/logger@9.0.0-next-9.38
+
+## 9.0.0-next-9.37
+
+### Patch Changes
+
+- c2eafec: Add `GET /-/package/{package-name}/version/{version}/status` for authenticated users with publish access. The response contains `packageName`, `version`, and `status` (`published` or `staged`). Invalid names and non-exact versions return 400 before authentication; missing credentials return 401, and missing versions or denied package access return the same 404.
+  
+  Published versions are resolved from local metadata (including cached metadata), with manifest filters applied, without contacting uplinks. Staged versions are available when `flags.stage` is enabled; the endpoint also works for published versions with staging disabled. This is a local view, not a live status query to upstream registries.
+  
+  Verdaccio does not track automated validation, moderation, or deletion history, so it does not emit `validating`, `blocked`, or `deleted`. Versions no longer present locally or in staging return 404. No storage migration is required.
+  
+  Staged version listings and details also include `status: "staged"`, allowing npm stage clients to display that the version is ready for maintainer review. Existing records receive this field when read.
+- 8a6e1a1: Update runtime dependencies across the registry and run the official Docker image on Node.js 26.
+  
+  The Docker image now builds and runs on `node:26-alpine`, the Node.js line that becomes Active LTS on 28 October 2026; Node.js 24 entered maintenance on 20 October. Operators who extend the image should check that any native addons they install support Node.js 26.
+  
+  The uplink, notification and audit HTTP client moves to `got` 16. Verdaccio does not use the options removed in that release (the HTTP/2 agent slot, `dnsCache` and the old `auth` stubs), so uplink configuration, `agent_options` and `https_proxy` behave as before. Uplink responses with an error status, such as a 404 for a package the uplink does not have, keep appearing in the `http` log as they did with `got` 15. The CLI moves to `chalk` 6 and the web UI's README renderer to `marked` 18.
+  
+  The remaining updates are minor or patch releases: `express` 5.3.0 in every package that serves HTTP, `express-rate-limit` 8.7.1, `pino` 10.4.0, `js-yaml` 5.5.0, `tar-stream` 3.2.2, `sanitize-filename` 1.6.4, `process-warning` 5.1.1 and `memfs` 4.80.0. No configuration changes are required.
+- Updated dependencies [c7bf0d0]
+- Updated dependencies [4a483d0]
+- Updated dependencies [c2eafec]
+- Updated dependencies [8a6e1a1]
+- Updated dependencies [0fc3051]
+- Updated dependencies [0fc3051]
+  - @verdaccio/api@9.0.0-next-9.37
+  - @verdaccio/store@9.0.0-next-9.37
+  - @verdaccio/core@9.0.0-next-9.37
+  - @verdaccio/auth@9.0.0-next-9.37
+  - @verdaccio/web@9.0.0-next-9.37
+  - @verdaccio/middleware@9.0.0-next-9.37
+  - @verdaccio/config@9.0.0-next-9.37
+  - @verdaccio/logger@9.0.0-next-9.37
+  - verdaccio-audit@14.0.0-next-9.37
+  - @verdaccio/loaders@9.0.0-next-9.37
+
 ## 9.0.0-next-9.36
 
 ### Patch Changes

@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import loadTranslationFile from '@verdaccio/ui-i18n';
+import { loadTranslationFile } from '@verdaccio/ui-components';
 
 import type { LanguageConfiguration } from './enabledLanguages';
 import { DEFAULT_LANGUAGE, listLanguages, listLanguagesAsString } from './enabledLanguages';
@@ -25,6 +25,8 @@ i18n
     // in case window.VEDACCIO_LANGUAGE is undefined,it will fall back to 'en-US'
     lng: (window as any)?.__VERDACCIO_BASENAME_UI_OPTIONS?.language || DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
+    // Crowdin can export untranslated strings as "", which must fall back to English too
+    returnEmptyString: false,
     supportedLngs: [...listLanguagesAsString],
     load: 'currentOnly',
     react: {
@@ -32,8 +34,6 @@ i18n
     },
     resources: languages,
     debug: false,
-    // keep the vendor support notice out of the browser console and test output
-    showSupportNotice: false,
     interpolation: {
       escapeValue: false, // react already safes from xss
     },

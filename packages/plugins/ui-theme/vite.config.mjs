@@ -63,10 +63,8 @@ function verdaccioManifestPlugin() {
 const backendUrl = process.env.VERDACCIO_DEV_TARGET || 'http://localhost:8000';
 
 export default defineConfig(({ command }) => ({
-  // In build mode, all dynamic chunk imports must be prefixed with /-/static/
-  // so Verdaccio's static file server can resolve them.
-  // In dev mode, Vite serves everything from / directly.
-  base: command === 'build' ? '/-/static/' : '/',
+  // A relative base resolves lazy chunks next to the entry, so they follow url_prefix.
+  base: command === 'build' ? './' : '/',
 
   define: {
     __DEBUG__: JSON.stringify(false),
@@ -83,9 +81,6 @@ export default defineConfig(({ command }) => ({
       'verdaccio-ui/components': path.resolve(import.meta.dirname, './src/components'),
       'verdaccio-ui/utils': path.resolve(import.meta.dirname, './src/utils'),
       'verdaccio-ui/providers': path.resolve(import.meta.dirname, './src/providers'),
-      // Swap @verdaccio/ui-i18n for a Vite-native loader that uses import.meta.glob
-      // instead of the CJS require()-based implementation in the published package.
-      '@verdaccio/ui-i18n': path.resolve(import.meta.dirname, './src/i18n/loadTranslationFile.ts'),
       react: path.dirname(require.resolve('react/package.json')),
       'react-dom': path.dirname(require.resolve('react-dom/package.json')),
     },
