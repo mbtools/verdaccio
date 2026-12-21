@@ -7,7 +7,7 @@
     "resolveJsonModule": true,
     "sourceMap": true,
     "outDir": "./build",
-    "preserveSymlinks": true,
+    "preserveSymlinks": false,
     "jsx": "react",
     "allowJs": true,
     "types": ["node"]
@@ -23,9 +23,6 @@
     "**/*.test.ts"
   ],
   "references": [
-    {
-      "path": "../core/i18n"
-    },
     {
       "path": "../core/types"
     }

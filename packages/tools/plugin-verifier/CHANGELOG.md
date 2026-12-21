@@ -1,5 +1,125 @@
 # @verdaccio/plugin-verifier
 
+## 1.0.0-next-9.46
+
+### Patch Changes
+
+- Updated dependencies [00040af]
+- Updated dependencies [9ada3b9]
+  - @verdaccio/logger@9.0.0-next-9.50
+  - @verdaccio/core@9.0.0-next-9.50
+  - @verdaccio/loaders@9.0.0-next-9.50
+
+## 1.0.0-next-9.45
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.49
+  - @verdaccio/loaders@9.0.0-next-9.49
+  - @verdaccio/logger@9.0.0-next-9.49
+
+## 1.0.0-next-9.44
+
+### Patch Changes
+
+- @verdaccio/loaders@9.0.0-next-9.48
+  - @verdaccio/core@9.0.0-next-9.48
+  - @verdaccio/logger@9.0.0-next-9.48
+
+## 1.0.0-next-9.43
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.47
+  - @verdaccio/loaders@9.0.0-next-9.47
+  - @verdaccio/logger@9.0.0-next-9.47
+
+## 1.0.0-next-9.42
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.46
+  - @verdaccio/loaders@9.0.0-next-9.46
+  - @verdaccio/logger@9.0.0-next-9.46
+
+## 1.0.0-next-9.41
+
+### Patch Changes
+
+- 3d707f0: fix: plugin-verifier on windows
+- @verdaccio/core@9.0.0-next-9.45
+  - @verdaccio/loaders@9.0.0-next-9.45
+  - @verdaccio/logger@9.0.0-next-9.45
+
+## 1.0.0-next-9.40
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.44
+  - @verdaccio/logger@9.0.0-next-9.44
+  - @verdaccio/loaders@9.0.0-next-9.44
+
+## 1.0.0-next-9.39
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+  - @verdaccio/core@9.0.0-next-9.43
+  - @verdaccio/loaders@9.0.0-next-9.43
+  - @verdaccio/logger@9.0.0-next-9.43
+
+## 1.0.0-next-9.38
+
+### Patch Changes
+
+- Updated dependencies [1d1ba47]
+  - @verdaccio/core@9.0.0-next-9.42
+  - @verdaccio/loaders@9.0.0-next-9.42
+  - @verdaccio/logger@9.0.0-next-9.42
+
+## 1.0.0-next-9.37
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.41
+  - @verdaccio/loaders@9.0.0-next-9.41
+  - @verdaccio/logger@9.0.0-next-9.41
+
+## 1.0.0-next-9.36
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.40
+  - @verdaccio/loaders@9.0.0-next-9.40
+  - @verdaccio/logger@9.0.0-next-9.40
+
+## 1.0.0-next-9.35
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.39
+  - @verdaccio/logger@9.0.0-next-9.39
+  - @verdaccio/loaders@9.0.0-next-9.39
+
+## 1.0.0-next-9.34
+
+### Patch Changes
+
+- @verdaccio/loaders@9.0.0-next-9.38
+  - @verdaccio/core@9.0.0-next-9.38
+  - @verdaccio/logger@9.0.0-next-9.38
+
+## 1.0.0-next-9.33
+
+### Patch Changes
+
+- Updated dependencies [4a483d0]
+- Updated dependencies [c2eafec]
+- Updated dependencies [8a6e1a1]
+  - @verdaccio/core@9.0.0-next-9.37
+  - @verdaccio/logger@9.0.0-next-9.37
+  - @verdaccio/loaders@9.0.0-next-9.37
+
 ## 1.0.0-next-9.32
 
 ### Patch Changes

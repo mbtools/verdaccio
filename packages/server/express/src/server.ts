@@ -3,7 +3,6 @@ import cors from 'cors';
 import buildDebug from 'debug';
 import type { Express } from 'express';
 import express from 'express';
-import { get } from 'lodash-es';
 import AuditMiddleware from 'verdaccio-audit';
 
 import apiEndpoint from '@verdaccio/api';
@@ -22,6 +21,8 @@ import {
 import { asyncLoadPlugin } from '@verdaccio/loaders';
 import { logger } from '@verdaccio/logger';
 import {
+  PACKAGE_API_ENDPOINTS,
+  validatePackageVersionStatus,
   dotfiles,
   errorReportingMiddleware,
   final,
@@ -43,7 +44,17 @@ const debug = buildDebug('verdaccio:server');
 const currentDir = import.meta.dirname;
 const { version } = pkgUtils.getPackageJson(currentDir, '..');
 
-export const defineAPI = async function (config: IConfig, storage: Storage): Promise<Express> {
+export interface DefineAPIOptions {
+  /** Version shown by the web UI; defaults to the `@verdaccio/server` version. */
+  version?: string;
+}
+
+export const defineAPI = async function (
+  config: IConfig,
+  storage: Storage,
+  options: DefineAPIOptions = {}
+): Promise<Express> {
+  const appVersion = options.version ?? version ?? '';
   const auth = new Auth(config, logger);
   await auth.init();
   const app = express();
@@ -129,6 +140,7 @@ export const defineAPI = async function (config: IConfig, storage: Storage): Pro
   // Register JWT middleware so middleware plugins can access req.remote_user.
   const apiAuthRouter = express.Router();
   apiAuthRouter.use(WebUrlsNamespace.endpoints, (_req, _res, next) => next('router'));
+  apiAuthRouter.get(PACKAGE_API_ENDPOINTS.version_status, validatePackageVersionStatus);
   apiAuthRouter.use(auth.apiJWTmiddleware());
   app.use(apiAuthRouter);
 
@@ -141,9 +153,10 @@ export const defineAPI = async function (config: IConfig, storage: Storage): Pro
   app.use(apiEndpoint(config, auth, storage, logger));
 
   // For WebUI & WebUI API
-  if (get(config, 'web.enabled', get(config, 'web.enable', true))) {
+  const { enable = true, enabled = enable } = config.web ?? {};
+  if (enabled) {
     app.use((_req, res, next) => {
-      res.locals.app_version = version ?? '';
+      res.locals.app_version = appVersion;
       next();
     });
     const middleware = await webMiddleware(config, auth, storage, logger);

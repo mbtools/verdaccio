@@ -43,9 +43,23 @@ web:
   # In combination with darkMode you can force specific theme
   # showThemeSwitch: true
   # showFooter: true
+  # Replace the footer message with markdown: text, links and images (images from assetFolder
+  # are served under /-/assets/)
+  # footer: 'Need help? Read the [registry guide](https://verdaccio.org/docs/cli-registry)'
+  # Hide the "Powered by" link with false, or replace it with markdown (text, links, images)
+  # poweredBy: false
+  # Replace the welcome card shown while the registry is empty with markdown;
+  # {{registryUrl}} is replaced with the address of the registry
+  # help: |
+  #   ## Platform registry
+  #   Run `npm config set registry {{registryUrl}}`, then read the
+  #   [registry guide](https://verdaccio.org/docs/cli-registry).
+  # false hides the search box and disables the web search endpoint (npm search is not affected)
   # showSearch: true
   # showRaw: true
   # showDownloadTarball: true
+  # Filter, scope and sort bar above the package list of the home page
+  # showPackageListToolbar: true
   # showUplinks: true
   # assetFolder: ./storage/assets
   #
@@ -176,6 +190,12 @@ server:
 # Security settings
 # https://verdaccio.org/docs/configuration#security
 # security:
+#   signing: # requires flags.signatures; paths are relative to this config file
+#     key: ./keys/registry-private.pem # EC P-256 private key, supplied by the operator
+#     expires: '2030-01-01T00:00:00Z' # optional; rotate before this date
+#     previous:
+#       - key: ./keys/previous-public.pem # retain keys needed by older signatures
+#         expires: '2029-01-01T00:00:00Z'
 #   api:
 #     legacy: true
 #     basicLogin: true # accept Basic auth on the login endpoint only, set false to disable
@@ -262,7 +282,8 @@ log:
   format: pretty
   level: http
 #  redact:
-#    paths: ['req.header.authorization','req.header.cookie','req.remoteAddress','req.remotePort','ip','remoteIP','user','msg']
+#    # with format json the message text is built before redaction and can still show these values
+#    paths: ['req.headers.authorization','req.headers.cookie','req.remoteAddress','req.remotePort','ip','remoteIP','user']
 #    censor: '<redacted>'
 #  sync: true
 
@@ -293,8 +314,16 @@ log:
 #  stage: false
 #  # Two-factor authentication (TOTP). Requires a storage plugin with token support.
 #  tfa: false
+#  # Serve uplink keys/attestations; security.signing.key also enables signing local publications.
+#  signatures: false
+#  # Experimental: read tarballs in the background for dist.fileCount/unpackedSize
+#  # and per-version READMEs in the web UI.
+#  tarballMetadata: false
+# tarball_metadata:
+#  # tarballs above this size are never unpacked
+#  max_size_mb: 20
 
 # Translate your registry, API and web UI
-# List of the available translations https://github.com/verdaccio/verdaccio/blob/master/packages/plugins/ui-theme/src/i18n/ABOUT_TRANSLATIONS.md
+# List of the available translations https://github.com/verdaccio/verdaccio/blob/master/packages/ui-components/src/i18n/ABOUT_TRANSLATIONS.md
 i18n:
   web: en-US

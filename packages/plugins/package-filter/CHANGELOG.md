@@ -1,5 +1,107 @@
 # Change Log
 
+## 14.0.0-next-9.74
+
+### Patch Changes
+
+- Updated dependencies [9ada3b9]
+  - @verdaccio/core@9.0.0-next-9.50
+
+## 14.0.0-next-9.73
+
+### Patch Changes
+
+- 78b842f: Keep the `latest` dist-tag on the same major line when `@verdaccio/package-filter` removes the version it pointed to.
+  
+  When a filtered or deprecated version was the target of `latest`, the plugin used to reassign `latest` to the most recently published remaining stable version, even if that version belonged to a different major line. For a package with several release tracks (for example `5.2.1` filtered out while `4.22.2` was published later), `latest` could jump from `5.x` to `4.x`.
+  
+  The replacement is now the newest stable version of the same major as the original `latest`, even if a custom tag such as `latest-5` also points to it. If no stable version of that major line remains, the previous selection is used, so `latest` always exists. Custom dist-tags such as `latest-4`, `next` or `beta` are still not recomputed.
+- @verdaccio/core@9.0.0-next-9.49
+
+## 14.0.0-next-9.72
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.48
+
+## 14.0.0-next-9.71
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.47
+
+## 14.0.0-next-9.70
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.46
+
+## 14.0.0-next-9.69
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.45
+
+## 14.0.0-next-9.68
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.44
+
+## 14.0.0-next-9.67
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+  - @verdaccio/core@9.0.0-next-9.43
+
+## 14.0.0-next-9.66
+
+### Patch Changes
+
+- 1d1ba47: Fix HTTP 500 responses for package requests when an installation forces minimatch 11. The access-rule matcher called the removed `makeRe` API. Use the supported matching API while retaining case-insensitive package access rules and first-match precedence.
+  
+  On the master and 7.x release lines, affected `@verdaccio/core` releases are `9.0.0-next-9.0` through `9.0.0-next-9.41`. Verdaccio releases using these modules include `9.0.0-next-9.0` through `9.0.0-next-9.41` and stable releases `7.0.0` through `7.0.2`. The affected 7.x prereleases using these modules are `7.0.0-beta.4`, `7.0.0-beta.6`, and `7.0.0-next-7.21` through `7.0.0-next-7.32`.
+  
+  The failure requires an override or resolution that replaces the declared minimatch dependency with version 11; default installations of those releases are not affected. Upgrade to a Verdaccio release containing the corrected core module before forcing minimatch 11.
+  
+  Update the package filter's direct minimatch dependency as well. Existing package access and filter configuration does not need to change.
+- Updated dependencies [1d1ba47]
+  - @verdaccio/core@9.0.0-next-9.42
+
+## 14.0.0-next-9.65
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.41
+
+## 14.0.0-next-9.64
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.40
+
+## 14.0.0-next-9.63
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.39
+
+## 14.0.0-next-9.62
+
+### Patch Changes
+
+- @verdaccio/core@9.0.0-next-9.38
+
+## 14.0.0-next-9.61
+
+### Patch Changes
+
+- Updated dependencies [4a483d0]
+- Updated dependencies [c2eafec]
+- Updated dependencies [8a6e1a1]
+  - @verdaccio/core@9.0.0-next-9.37
+
 ## 14.0.0-next-9.60
 
 ### Patch Changes

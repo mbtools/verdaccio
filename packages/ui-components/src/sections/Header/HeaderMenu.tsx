@@ -11,9 +11,6 @@ import { useConfig } from '../../providers/AppConfigurationProvider/AppConfigura
 import { Route } from '../../utils';
 import HeaderGreetings from './HeaderGreetings';
 
-// Workaround: MUI v7 MenuProps type resolution breaks inherited PopoverProps.
-const TypedMenu = Menu as React.FC<any>;
-
 interface Props {
   username: string;
   isMenuOpen: boolean;
@@ -35,6 +32,7 @@ const HeaderMenu: React.FC<Props> = ({
   const navigate = useNavigate();
   const { configOptions } = useConfig();
   const stageEnabled = configOptions?.flags?.stage;
+  const changePasswordEnabled = configOptions?.flags?.changePassword;
   return (
     <>
       <IconButton
@@ -46,7 +44,7 @@ const HeaderMenu: React.FC<Props> = ({
       >
         <AccountCircle />
       </IconButton>
-      <TypedMenu
+      <Menu
         anchorEl={anchorEl}
         anchorOrigin={{
           vertical: 'bottom',
@@ -62,6 +60,18 @@ const HeaderMenu: React.FC<Props> = ({
         <MenuItem>
           <HeaderGreetings username={username} />
         </MenuItem>
+        {changePasswordEnabled && (
+          <MenuItem
+            data-testid="changePasswordMenuItem"
+            id="changePasswordMenuItem"
+            onClick={() => {
+              onLoggedInMenuClose();
+              navigate(Route.CHANGE_PASSWORD);
+            }}
+          >
+            {t('security.changePassword.title')}
+          </MenuItem>
+        )}
         {stageEnabled && (
           <MenuItem
             data-testid="stagedPackagesMenuItem"
@@ -77,7 +87,7 @@ const HeaderMenu: React.FC<Props> = ({
         <MenuItem data-testid="logOutDialogIcon" id="logOutDialogIcon" onClick={onLogout}>
           {t('button.logout')}
         </MenuItem>
-      </TypedMenu>
+      </Menu>
     </>
   );
 };

@@ -1,5 +1,170 @@
 # @verdaccio/auth
 
+## 9.0.0-next-9.50
+
+### Patch Changes
+
+- 9ada3b9: Verdaccio now ships a smaller manifest viewer and no longer depends directly on Lodash.
+  
+  The registry uses native JavaScript and shared core utilities to merge configuration and plugin settings. The web UI loads the JSON tree on demand, keeps large version lists collapsed and lets you copy individual values or the entire manifest. No configuration changes or migration are required.
+- Updated dependencies [00040af]
+- Updated dependencies [9ada3b9]
+  - @verdaccio/config@9.0.0-next-9.50
+  - @verdaccio/core@9.0.0-next-9.50
+  - @verdaccio/loaders@9.0.0-next-9.50
+  - verdaccio-htpasswd@14.0.0-next-9.50
+  - @verdaccio/signature@9.0.0-next-9.50
+
+## 9.0.0-next-9.49
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.49
+  - @verdaccio/core@9.0.0-next-9.49
+  - @verdaccio/loaders@9.0.0-next-9.49
+  - verdaccio-htpasswd@14.0.0-next-9.49
+  - @verdaccio/signature@9.0.0-next-9.49
+
+## 9.0.0-next-9.48
+
+### Patch Changes
+
+- Updated dependencies [ad7c804]
+  - @verdaccio/config@9.0.0-next-9.48
+  - @verdaccio/loaders@9.0.0-next-9.48
+  - verdaccio-htpasswd@14.0.0-next-9.48
+  - @verdaccio/signature@9.0.0-next-9.48
+  - @verdaccio/core@9.0.0-next-9.48
+
+## 9.0.0-next-9.47
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.47
+  - @verdaccio/core@9.0.0-next-9.47
+  - @verdaccio/loaders@9.0.0-next-9.47
+  - verdaccio-htpasswd@14.0.0-next-9.47
+  - @verdaccio/signature@9.0.0-next-9.47
+
+## 9.0.0-next-9.46
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.46
+  - @verdaccio/core@9.0.0-next-9.46
+  - @verdaccio/loaders@9.0.0-next-9.46
+  - verdaccio-htpasswd@14.0.0-next-9.46
+  - @verdaccio/signature@9.0.0-next-9.46
+
+## 9.0.0-next-9.45
+
+### Patch Changes
+
+- verdaccio-htpasswd@14.0.0-next-9.45
+  - @verdaccio/config@9.0.0-next-9.45
+  - @verdaccio/core@9.0.0-next-9.45
+  - @verdaccio/loaders@9.0.0-next-9.45
+  - @verdaccio/signature@9.0.0-next-9.45
+
+## 9.0.0-next-9.44
+
+### Patch Changes
+
+- Updated dependencies [7f75311]
+  - @verdaccio/config@9.0.0-next-9.44
+  - @verdaccio/core@9.0.0-next-9.44
+  - verdaccio-htpasswd@14.0.0-next-9.44
+  - @verdaccio/signature@9.0.0-next-9.44
+  - @verdaccio/loaders@9.0.0-next-9.44
+
+## 9.0.0-next-9.43
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+  - @verdaccio/config@9.0.0-next-9.43
+  - @verdaccio/core@9.0.0-next-9.43
+  - @verdaccio/loaders@9.0.0-next-9.43
+  - verdaccio-htpasswd@14.0.0-next-9.43
+  - @verdaccio/signature@9.0.0-next-9.43
+
+## 9.0.0-next-9.42
+
+### Patch Changes
+
+- Updated dependencies [1d1ba47]
+  - @verdaccio/core@9.0.0-next-9.42
+  - @verdaccio/config@9.0.0-next-9.42
+  - @verdaccio/loaders@9.0.0-next-9.42
+  - verdaccio-htpasswd@14.0.0-next-9.42
+  - @verdaccio/signature@9.0.0-next-9.42
+
+## 9.0.0-next-9.41
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.41
+  - @verdaccio/core@9.0.0-next-9.41
+  - @verdaccio/loaders@9.0.0-next-9.41
+  - verdaccio-htpasswd@14.0.0-next-9.41
+  - @verdaccio/signature@9.0.0-next-9.41
+
+## 9.0.0-next-9.40
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.40
+  - @verdaccio/core@9.0.0-next-9.40
+  - @verdaccio/loaders@9.0.0-next-9.40
+  - verdaccio-htpasswd@14.0.0-next-9.40
+  - @verdaccio/signature@9.0.0-next-9.40
+
+## 9.0.0-next-9.39
+
+### Patch Changes
+
+- Updated dependencies [eb0cb3d]
+  - @verdaccio/config@9.0.0-next-9.39
+  - @verdaccio/core@9.0.0-next-9.39
+  - verdaccio-htpasswd@14.0.0-next-9.39
+  - @verdaccio/signature@9.0.0-next-9.39
+  - @verdaccio/loaders@9.0.0-next-9.39
+
+## 9.0.0-next-9.38
+
+### Patch Changes
+
+- Updated dependencies [d8ff951]
+  - @verdaccio/config@9.0.0-next-9.38
+  - @verdaccio/loaders@9.0.0-next-9.38
+  - verdaccio-htpasswd@14.0.0-next-9.38
+  - @verdaccio/signature@9.0.0-next-9.38
+  - @verdaccio/core@9.0.0-next-9.38
+
+## 9.0.0-next-9.37
+
+### Patch Changes
+
+- 4a483d0: Move the Change Password option from the login form to the signed-in user's account menu.
+  
+  When `flags.changePassword` is enabled, users can now open the password change form from their account menu. Previously, the link appeared in the login form even though changing a password requires an authenticated session. The option remains hidden when the feature is disabled.
+  
+  Opening the password change URL without a session now displays a sign-in dialog explaining that authentication is required. Successful sign-in returns users to the form at the same URL. If the server rejects an expired session, the form is cleared and sign-in is requested again.
+  
+  The password change form no longer asks for a username. The authenticated session determines which account is updated; users enter only their current password, new password and confirmation.
+  
+  An incorrect current password submitted through the web form (`PUT /-/verdaccio/sec/reset_password`) now returns HTTP 400 with `invalid old password` when using the bundled htpasswd or auth-memory plugin. Previously it returned a generic HTTP 500. The form displays a translated field error and keeps the session open so the user can correct the password. Unexpected plugin and storage failures on that endpoint still return a generic HTTP 500.
+  
+  `npm profile set password` (`POST /-/npm/v1/user`) still returns HTTP 403 for an incorrect current password, as do plugin and storage failures on that endpoint, but the message is now `invalid old password` instead of `Unable to change password for user '<name>': invalid old password`.
+- Updated dependencies [4a483d0]
+- Updated dependencies [c2eafec]
+- Updated dependencies [8a6e1a1]
+  - @verdaccio/core@9.0.0-next-9.37
+  - verdaccio-htpasswd@14.0.0-next-9.37
+  - @verdaccio/config@9.0.0-next-9.37
+  - @verdaccio/loaders@9.0.0-next-9.37
+  - @verdaccio/signature@9.0.0-next-9.37
+
 ## 9.0.0-next-9.36
 
 ### Patch Changes

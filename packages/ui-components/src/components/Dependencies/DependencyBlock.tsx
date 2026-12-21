@@ -12,7 +12,8 @@ import { Route } from '../../utils';
 
 interface DependencyBlockProps {
   title: string;
-  dependencies: PackageDependencies;
+  // bundleDependencies is a list of names in the manifest, the rest are name → range maps
+  dependencies: PackageDependencies | string[];
 }
 
 export const StyledText = styled(Typography)<{ theme?: Theme }>((props) => ({
@@ -38,6 +39,9 @@ export const DependencyBlock: React.FC<DependencyBlockProps> = ({ title, depende
   const navigate = useNavigate();
   const { t } = useTranslation();
   const deps = Object.entries(dependencies);
+
+  // sort dependencies alphabetically by name
+  deps.sort(([nameA], [nameB]) => nameA.localeCompare(nameB));
 
   function handleClick(name: string): void {
     navigate(`${Route.DETAIL}${name}`);

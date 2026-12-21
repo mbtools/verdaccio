@@ -1,5 +1,4 @@
 import buildDebug from 'debug';
-import { isNil } from 'lodash-es';
 import type { SemVer } from 'semver';
 import semver from 'semver';
 
@@ -19,7 +18,7 @@ export function getVersion(versions: Versions, version: string): Version | undef
   }
 
   // this condition must allow cast
-  if (Object.hasOwn(versions, version) && isNil(versions[version]) === false) {
+  if (Object.hasOwn(versions, version) && versions[version] != null) {
     return versions[version];
   }
 
@@ -30,8 +29,8 @@ export function getVersion(versions: Versions, version: string): Version | undef
 
   for (const versionItem in versions) {
     if (Object.prototype.hasOwnProperty.call(versions, versionItem)) {
-      // @ts-ignore
-      if (versionSemver.compare(semver.parse(versionItem, true)) === 0) {
+      const itemSemver = semver.parse(versionItem, true);
+      if (itemSemver !== null && versionSemver.compare(itemSemver) === 0) {
         return versions[versionItem];
       }
     }

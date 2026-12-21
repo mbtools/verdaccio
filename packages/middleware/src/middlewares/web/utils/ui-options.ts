@@ -42,7 +42,14 @@ export function getUIOptions(
   const favicon = resolveLogo(config?.web?.favicon);
   const logo = resolveLogo(config?.web?.logo);
   const logoDark = resolveLogo(config?.web?.logoDark);
-  const pkgManagers = config?.web?.pkgManagers ?? ['yarn', 'pnpm', 'npm'];
+  const pkgManagers = config?.web?.pkgManagers ?? ['yarn', 'pnpm', 'npm', 'bun'];
+  const help = typeof config?.web?.help === 'string' ? config.web.help : undefined;
+  const footer = typeof config?.web?.footer === 'string' ? config.web.footer : undefined;
+  const rawPoweredBy = config?.web?.poweredBy;
+  const poweredBy =
+    typeof rawPoweredBy === 'string' || typeof rawPoweredBy === 'boolean'
+      ? rawPoweredBy
+      : undefined;
   const version = res.locals.app_version ?? '';
   const flags = {
     ...config.flags,
@@ -58,6 +65,7 @@ export function getUIOptions(
     showFooter,
     showSearch,
     showDownloadTarball,
+    showPackageListToolbar,
     showRaw,
     showUplinks,
   } = Object.assign({}, config?.web);
@@ -67,8 +75,12 @@ export function getUIOptions(
     showSettings,
     showThemeSwitch,
     showFooter,
+    footer,
+    poweredBy,
+    help,
     showSearch,
     showDownloadTarball,
+    showPackageListToolbar,
     showRaw,
     showUplinks,
     darkMode,
@@ -87,5 +99,7 @@ export function getUIOptions(
     scope,
     language,
     hideDeprecatedVersions,
+    // `/-/verdaccio/data/package/provenance` exists only on this server line
+    capabilities: { provenance: true },
   };
 }

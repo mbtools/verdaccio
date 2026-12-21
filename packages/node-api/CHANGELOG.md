@@ -1,5 +1,114 @@
 # @verdaccio/node-api
 
+## 9.0.0-next-9.50
+
+### Patch Changes
+
+- 9ada3b9: Verdaccio now ships a smaller manifest viewer and no longer depends directly on Lodash.
+  
+  The registry uses native JavaScript and shared core utilities to merge configuration and plugin settings. The web UI loads the JSON tree on demand, keeps large version lists collapsed and lets you copy individual values or the entire manifest. No configuration changes or migration are required.
+- Updated dependencies [00040af]
+- Updated dependencies [9ada3b9]
+  - @verdaccio/logger@9.0.0-next-9.50
+  - @verdaccio/config@9.0.0-next-9.50
+
+## 9.0.0-next-9.49
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.49
+  - @verdaccio/logger@9.0.0-next-9.49
+
+## 9.0.0-next-9.48
+
+### Patch Changes
+
+- Updated dependencies [ad7c804]
+  - @verdaccio/config@9.0.0-next-9.48
+  - @verdaccio/logger@9.0.0-next-9.48
+
+## 9.0.0-next-9.47
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.47
+  - @verdaccio/logger@9.0.0-next-9.47
+
+## 9.0.0-next-9.46
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.46
+  - @verdaccio/logger@9.0.0-next-9.46
+
+## 9.0.0-next-9.45
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.45
+  - @verdaccio/logger@9.0.0-next-9.45
+
+## 9.0.0-next-9.44
+
+### Patch Changes
+
+- Updated dependencies [7f75311]
+  - @verdaccio/config@9.0.0-next-9.44
+  - @verdaccio/logger@9.0.0-next-9.44
+
+## 9.0.0-next-9.43
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+  - @verdaccio/config@9.0.0-next-9.43
+  - @verdaccio/logger@9.0.0-next-9.43
+
+## 9.0.0-next-9.42
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.42
+  - @verdaccio/logger@9.0.0-next-9.42
+
+## 9.0.0-next-9.41
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.41
+  - @verdaccio/logger@9.0.0-next-9.41
+
+## 9.0.0-next-9.40
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.40
+  - @verdaccio/logger@9.0.0-next-9.40
+
+## 9.0.0-next-9.39
+
+### Patch Changes
+
+- Updated dependencies [eb0cb3d]
+  - @verdaccio/config@9.0.0-next-9.39
+  - @verdaccio/logger@9.0.0-next-9.39
+
+## 9.0.0-next-9.38
+
+### Patch Changes
+
+- Updated dependencies [d8ff951]
+  - @verdaccio/config@9.0.0-next-9.38
+  - @verdaccio/logger@9.0.0-next-9.38
+
+## 9.0.0-next-9.37
+
+### Patch Changes
+
+- Updated dependencies [8a6e1a1]
+  - @verdaccio/config@9.0.0-next-9.37
+  - @verdaccio/logger@9.0.0-next-9.37
+
 ## 9.0.0-next-9.36
 
 ### Patch Changes

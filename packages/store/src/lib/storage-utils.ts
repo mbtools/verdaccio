@@ -1,5 +1,4 @@
 import buildDebug from 'debug';
-import { isNil, trim } from 'lodash-es';
 import semver from 'semver';
 
 import type { searchUtils } from '@verdaccio/core';
@@ -24,6 +23,8 @@ import type {
   ReadmeOptions,
   Version,
 } from '@verdaccio/types';
+
+import type { RequestOptions } from '@verdaccio/url';
 
 import { sortVersionsAndFilterInvalid } from './versions-utils';
 
@@ -67,7 +68,7 @@ export function normalizePackage(pkg: Manifest): Manifest {
   pkgProperties.forEach((key): void => {
     const pkgProp = pkg[key];
 
-    if (isNil(pkgProp) || validationUtils.isObject(pkgProp) === false) {
+    if (!validationUtils.isObject(pkgProp)) {
       pkg[key] = {};
     }
   });
@@ -95,7 +96,7 @@ export function getLatestReadme(pkg: Manifest): string {
   const distTags = pkg[DIST_TAGS] || {};
   // FIXME: here is a bit tricky add the types
   const latestVersion: Version | any = distTags['latest'] ? versions[distTags['latest']] || {} : {};
-  let readme = trim(pkg.readme || latestVersion.readme || '');
+  let readme = String(pkg.readme || latestVersion.readme || '').trim();
   if (readme) {
     return readme;
   }
@@ -108,7 +109,7 @@ export function getLatestReadme(pkg: Manifest): string {
       return readme;
     }
     const version: Version | any = distTags[tag] ? versions[distTags[tag]] || {} : {};
-    readme = trim(version.readme || readme);
+    readme = String(version.readme || readme).trim();
   });
   return readme;
 }
@@ -133,7 +134,7 @@ export function cleanUpReadme(
     }
   }
 
-  if (isNil(version) === false) {
+  if (version != null) {
     version.readme = '';
   }
 
@@ -183,14 +184,14 @@ export function checkPackageRemote(
       }
 
       // checking package exist already
-      if (isNil(packageJsonLocal) === false) {
+      if (packageJsonLocal != null) {
         return reject(errorUtils.getConflict(API_ERROR.PACKAGE_EXIST));
       }
 
       for (let errorItem = 0; errorItem < upLinksErrors.length; errorItem++) {
         // checking error
         // if uplink fails with a status other than 404, we report failure
-        if (isNil(upLinksErrors[errorItem][0]) === false) {
+        if (upLinksErrors[errorItem][0] != null) {
           if (upLinksErrors[errorItem][0].status !== HTTP_STATUS.NOT_FOUND) {
             if (isAllowPublishOffline) {
               return resolve();
@@ -400,6 +401,11 @@ export function normalizeDistTags(manifest: Manifest): Manifest {
         // if the version is invalid, delete the dist-tag entry
         delete manifest[DIST_TAGS][tag];
       }
+    } else {
+      // dist-tag values must be version strings; anything else (an object,
+      // a number, null) is a malformed manifest that would later be used as
+      // a version key and crash consumers such as the search endpoint
+      delete manifest[DIST_TAGS][tag];
     }
   }
 
@@ -484,7 +490,7 @@ export function mapManifestToSearchPackageBody(
 }
 
 export function normalizeContributors(contributors: Author[]): Author[] {
-  if (isNil(contributors)) {
+  if (contributors == null) {
     return [];
   } else if (contributors && !Array.isArray(contributors)) {
     return [contributors];
@@ -540,7 +546,7 @@ export function distFileFromVersion(
  */
 export function lookupDistFile(manifest: Manifest, filename: string): DistFile | null {
   const distFile = manifest?._distfiles?.[filename];
-  if (isNil(distFile) === false) {
+  if (distFile != null) {
     return distFile;
   }
 
@@ -596,4 +602,16 @@ export function uplinkServesUrl(uplinkUrl: URL, tarballUrl: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Where a client request comes from, as forwarded to an uplink on metadata requests. */
+export type ClientOrigin = { remoteAddress?: string; forwardedFor?: string };
+
+/** The client address and the `X-Forwarded-For` chain its request arrived with. */
+export function getClientOrigin(requestOptions: RequestOptions): ClientOrigin {
+  const forwarded = requestOptions.headers?.['x-forwarded-for'];
+  return {
+    remoteAddress: requestOptions.remoteAddress,
+    forwardedFor: Array.isArray(forwarded) ? forwarded.join(', ') : forwarded,
+  };
 }

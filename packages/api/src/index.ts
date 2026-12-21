@@ -4,6 +4,8 @@ import express from 'express';
 import type { Auth } from '@verdaccio/auth';
 import {
   WebUrlsNamespace,
+  PACKAGE_API_ENDPOINTS,
+  validatePackageVersionStatus,
   antiLoop,
   encodeScopePackage,
   enforceGeneratedTokenMetadata,
@@ -20,6 +22,7 @@ import { TfaStore } from '@verdaccio/auth';
 
 import distTags from './dist-tags';
 import pkg from './package';
+import packageVersionStatus from './package-version-status';
 import ping from './ping';
 import publish from './publish';
 import { assertTokenStoreSupport, requireOtp } from './require-otp';
@@ -29,6 +32,7 @@ import user from './user';
 import login from './v1/login';
 import profile from './v1/profile';
 import v1Search from './v1/search';
+import signatures from './v1/signatures';
 import token from './v1/token';
 import whoami from './whoami';
 
@@ -54,6 +58,8 @@ export default function (config: Config, auth: Auth, storage: Storage, logger: L
   registerBodyParser(app, config);
 
   app.use(WebUrlsNamespace.endpoints, (_req, _res, next) => next('router'));
+
+  app.get(PACKAGE_API_ENDPOINTS.version_status, validatePackageVersionStatus);
 
   // Avoid executing JWT twice when the parent app already registered the JWT middleware
   const apiJwtMiddleware = auth.apiJWTmiddleware();
@@ -97,11 +103,15 @@ export default function (config: Config, auth: Auth, storage: Storage, logger: L
   ping(app);
   v1Search(app, auth, storage, config, logger);
   token(app, auth, storage, config, logger, otpForAuth);
+  if (config.flags?.signatures) {
+    signatures(app, auth, storage, logger);
+  }
   // must stay before pkg(): its '/:package{/:version}' route would otherwise
   // swallow GET /-/stage
   if (config.flags?.stage) {
     stage(app, auth, storage, config, logger, otpForWrites);
   }
+  packageVersionStatus(app, auth, storage);
   pkg(app, auth, storage, logger);
   if (config.flags?.webLogin) {
     login(app, auth, storage, config, logger);

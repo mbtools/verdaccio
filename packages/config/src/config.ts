@@ -1,8 +1,7 @@
 import buildDebug from 'debug';
-import { isEmpty, merge } from 'lodash-es';
 import assert from 'node:assert';
 
-import { APP_ERROR, authUtils, cryptoUtils, validationUtils } from '@verdaccio/core';
+import { APP_ERROR, authUtils, cryptoUtils, objectUtils, validationUtils } from '@verdaccio/core';
 import type {
   Config as AppConfig,
   AuthConf,
@@ -13,6 +12,7 @@ import type {
   RateLimit,
   Security,
   ServerSettingsConf,
+  TarballMetadataConf,
 } from '@verdaccio/types';
 
 import { getUserAgent } from './agent';
@@ -33,6 +33,8 @@ export const defaultUserRateLimiting = {
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 1000,
 };
+
+export const DEFAULT_TARBALL_METADATA_MAX_SIZE_MB = 20;
 
 const TOKEN_VALID_LENGTH = 32;
 
@@ -56,6 +58,7 @@ class Config implements AppConfig {
   // @ts-ignore
   public secret: string;
   public flags: FlagsConfig;
+  public tarball_metadata: TarballMetadataConf;
   public userRateLimit: RateLimit;
   public constructor(config: ConfigYaml & { config_path: string }) {
     const self = this;
@@ -69,14 +72,23 @@ class Config implements AppConfig {
     this.configPath = config.configPath;
     debug('config path: %s', this.configPath);
     this.plugins = config.plugins;
-    this.security = merge(defaultSecurity, config.security);
-    this.server = merge({}, defaultServerSettings, config.server);
+    this.security = objectUtils.mergeConfig(defaultSecurity, config.security);
+    this.server = objectUtils.mergeConfig(defaultServerSettings, config.server);
     this.flags = {
       changePassword: config.flags?.changePassword ?? false,
       webLogin: config.flags?.webLogin ?? false,
       createUser: config.flags?.createUser ?? false,
       stage: config.flags?.stage ?? false,
       tfa: config.flags?.tfa ?? false,
+      signatures: config.flags?.signatures ?? false,
+      tarballMetadata: config.flags?.tarballMetadata ?? false,
+    };
+    const maxSizeMB = config.tarball_metadata?.max_size_mb;
+    this.tarball_metadata = {
+      max_size_mb:
+        typeof maxSizeMB === 'number' && Number.isFinite(maxSizeMB) && maxSizeMB > 0
+          ? maxSizeMB
+          : DEFAULT_TARBALL_METADATA_MAX_SIZE_MB,
     };
     this.user_agent = config.user_agent;
 
@@ -146,7 +158,7 @@ class Config implements AppConfig {
    */
   public checkSecretKey(secret?: string): string {
     debug('checking secret key init');
-    if (typeof secret === 'string' && isEmpty(secret) === false) {
+    if (typeof secret === 'string' && secret.length > 0) {
       debug('checking secret key length %s', secret.length);
       if (secret.length !== TOKEN_VALID_LENGTH) {
         throw new Error(

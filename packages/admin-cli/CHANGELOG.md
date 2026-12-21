@@ -1,5 +1,207 @@
 # @verdaccio/admin-cli
 
+## 9.0.0-next-9.50
+
+### Patch Changes
+
+- Updated dependencies [00040af]
+- Updated dependencies [9ada3b9]
+  - @verdaccio/logger@9.0.0-next-9.50
+  - @verdaccio/config@9.0.0-next-9.50
+  - @verdaccio/auth@9.0.0-next-9.50
+  - @verdaccio/core@9.0.0-next-9.50
+  - @verdaccio/store@9.0.0-next-9.50
+
+## 9.0.0-next-9.49
+
+### Patch Changes
+
+- Updated dependencies [3a69c94]
+  - @verdaccio/store@9.0.0-next-9.49
+  - @verdaccio/config@9.0.0-next-9.49
+  - @verdaccio/core@9.0.0-next-9.49
+  - @verdaccio/auth@9.0.0-next-9.49
+  - @verdaccio/logger@9.0.0-next-9.49
+
+## 9.0.0-next-9.48
+
+### Minor Changes
+
+- ad7c804: Sign locally published packages with an operator-provided EC P-256 key so they
+  can be verified with `npm audit signatures`.
+  
+  Enable `flags.signatures` and configure a PEM file path in `security.signing.key`.
+  Verdaccio computes SHA-512 integrity from each published tarball, rejects
+  mismatched client checksums before saving the version, and creates the registry
+  signature, including when approving staged publications. It exposes its public
+  keys ahead of uplink keys at `/-/npm/v1/keys`. Uplink versions retain their
+  original signatures. Publication behavior is unchanged without the flag or key;
+  a `security.signing` section configured while the flag is off is ignored and
+  reported with a warning at startup.
+  
+  Before enabling a live registry with existing local packages, back up storage
+  and run `verdaccio-admin storage sign --dry-run`, then `storage sign --yes`, with
+  the signing configuration and an identity allowed to publish those packages.
+  The command validates stored tarballs, signs local versions under the package
+  lock, preserves publication dates and tags, and skips valid active signatures.
+  Missing or corrupt tarballs and denied permissions cause a nonzero exit code;
+  resolve these failures before enabling the registry, because npm reports
+  unsigned packages when their registry exposes signing keys.
+  
+  An optional UTC `security.signing.expires` limits the active key's lifetime.
+  Rotate before expiry and retain former public PEMs and their original expiry
+  under `security.signing.previous`. Restart to load new keys. Invalid or expired
+  active keys fail startup, and an active key that expires while running stops
+  creating signatures. See https://verdaccio.org/docs/signatures for the migration and
+  rotation steps. Configurations in the same process now keep their security
+  settings isolated rather than sharing mutated defaults.
+
+### Patch Changes
+
+- Updated dependencies [ad7c804]
+  - @verdaccio/store@9.0.0-next-9.48
+  - @verdaccio/config@9.0.0-next-9.48
+  - @verdaccio/auth@9.0.0-next-9.48
+  - @verdaccio/core@9.0.0-next-9.48
+  - @verdaccio/logger@9.0.0-next-9.48
+
+## 9.0.0-next-9.47
+
+### Patch Changes
+
+- Updated dependencies [f062e3d]
+- Updated dependencies [58d039c]
+- Updated dependencies [b949b45]
+- Updated dependencies [f45b135]
+- Updated dependencies [f1673b5]
+  - @verdaccio/store@9.0.0-next-9.47
+  - @verdaccio/config@9.0.0-next-9.47
+  - @verdaccio/core@9.0.0-next-9.47
+  - @verdaccio/auth@9.0.0-next-9.47
+  - @verdaccio/logger@9.0.0-next-9.47
+
+## 9.0.0-next-9.46
+
+### Patch Changes
+
+- Updated dependencies [cb21f25]
+  - @verdaccio/store@9.0.0-next-9.46
+  - @verdaccio/auth@9.0.0-next-9.46
+  - @verdaccio/config@9.0.0-next-9.46
+  - @verdaccio/core@9.0.0-next-9.46
+  - @verdaccio/logger@9.0.0-next-9.46
+
+## 9.0.0-next-9.45
+
+### Patch Changes
+
+- Updated dependencies [8b3b1ad]
+- Updated dependencies [3239848]
+  - @verdaccio/store@9.0.0-next-9.45
+  - @verdaccio/config@9.0.0-next-9.45
+  - @verdaccio/core@9.0.0-next-9.45
+  - @verdaccio/auth@9.0.0-next-9.45
+  - @verdaccio/logger@9.0.0-next-9.45
+
+## 9.0.0-next-9.44
+
+### Patch Changes
+
+- Updated dependencies [7f75311]
+  - @verdaccio/config@9.0.0-next-9.44
+  - @verdaccio/store@9.0.0-next-9.44
+  - @verdaccio/auth@9.0.0-next-9.44
+  - @verdaccio/core@9.0.0-next-9.44
+  - @verdaccio/logger@9.0.0-next-9.44
+
+## 9.0.0-next-9.43
+
+### Patch Changes
+
+- Updated dependencies [aeaf4d8]
+- Updated dependencies [8c56d8e]
+  - @verdaccio/config@9.0.0-next-9.43
+  - @verdaccio/core@9.0.0-next-9.43
+  - @verdaccio/store@9.0.0-next-9.43
+  - @verdaccio/auth@9.0.0-next-9.43
+  - @verdaccio/logger@9.0.0-next-9.43
+
+## 9.0.0-next-9.42
+
+### Patch Changes
+
+- Updated dependencies [1d1ba47]
+  - @verdaccio/core@9.0.0-next-9.42
+  - @verdaccio/auth@9.0.0-next-9.42
+  - @verdaccio/config@9.0.0-next-9.42
+  - @verdaccio/logger@9.0.0-next-9.42
+  - @verdaccio/store@9.0.0-next-9.42
+
+## 9.0.0-next-9.41
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.41
+  - @verdaccio/core@9.0.0-next-9.41
+  - @verdaccio/auth@9.0.0-next-9.41
+  - @verdaccio/store@9.0.0-next-9.41
+  - @verdaccio/logger@9.0.0-next-9.41
+
+## 9.0.0-next-9.40
+
+### Patch Changes
+
+- @verdaccio/config@9.0.0-next-9.40
+  - @verdaccio/core@9.0.0-next-9.40
+  - @verdaccio/auth@9.0.0-next-9.40
+  - @verdaccio/store@9.0.0-next-9.40
+  - @verdaccio/logger@9.0.0-next-9.40
+
+## 9.0.0-next-9.39
+
+### Patch Changes
+
+- Updated dependencies [eb0cb3d]
+  - @verdaccio/config@9.0.0-next-9.39
+  - @verdaccio/auth@9.0.0-next-9.39
+  - @verdaccio/core@9.0.0-next-9.39
+  - @verdaccio/logger@9.0.0-next-9.39
+  - @verdaccio/store@9.0.0-next-9.39
+
+## 9.0.0-next-9.38
+
+### Patch Changes
+
+- Updated dependencies [d8ff951]
+  - @verdaccio/config@9.0.0-next-9.38
+  - @verdaccio/auth@9.0.0-next-9.38
+  - @verdaccio/store@9.0.0-next-9.38
+  - @verdaccio/core@9.0.0-next-9.38
+  - @verdaccio/logger@9.0.0-next-9.38
+
+## 9.0.0-next-9.37
+
+### Patch Changes
+
+- 8a6e1a1: Update runtime dependencies across the registry and run the official Docker image on Node.js 26.
+  
+  The Docker image now builds and runs on `node:26-alpine`, the Node.js line that becomes Active LTS on 28 October 2026; Node.js 24 entered maintenance on 20 October. Operators who extend the image should check that any native addons they install support Node.js 26.
+  
+  The uplink, notification and audit HTTP client moves to `got` 16. Verdaccio does not use the options removed in that release (the HTTP/2 agent slot, `dnsCache` and the old `auth` stubs), so uplink configuration, `agent_options` and `https_proxy` behave as before. Uplink responses with an error status, such as a 404 for a package the uplink does not have, keep appearing in the `http` log as they did with `got` 15. The CLI moves to `chalk` 6 and the web UI's README renderer to `marked` 18.
+  
+  The remaining updates are minor or patch releases: `express` 5.3.0 in every package that serves HTTP, `express-rate-limit` 8.7.1, `pino` 10.4.0, `js-yaml` 5.5.0, `tar-stream` 3.2.2, `sanitize-filename` 1.6.4, `process-warning` 5.1.1 and `memfs` 4.80.0. No configuration changes are required.
+- Updated dependencies [c7bf0d0]
+- Updated dependencies [4a483d0]
+- Updated dependencies [c2eafec]
+- Updated dependencies [8a6e1a1]
+- Updated dependencies [0fc3051]
+- Updated dependencies [0fc3051]
+  - @verdaccio/store@9.0.0-next-9.37
+  - @verdaccio/core@9.0.0-next-9.37
+  - @verdaccio/auth@9.0.0-next-9.37
+  - @verdaccio/config@9.0.0-next-9.37
+  - @verdaccio/logger@9.0.0-next-9.37
+
 ## 9.0.0-next-9.36
 
 ### Patch Changes

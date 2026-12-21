@@ -55,6 +55,7 @@ export enum PING_API_ENDPOINTS {
 }
 
 export enum PACKAGE_API_ENDPOINTS {
+  version_status = '/-/package/:statusPackage/version/:statusVersion/status',
   get_package_by_version = '/:package{/:version}',
   get_package_tarball = '/:package/-/:filename',
 }
@@ -72,6 +73,12 @@ export enum PROFILE_API_ENDPOINTS {
 export enum TOKEN_API_ENDPOINTS {
   get_tokens = '/-/npm/v1/tokens',
   delete_token = '/-/npm/v1/tokens/token/:tokenKey',
+}
+
+/** Routes `npm audit signatures` reads: registry signing keys and sigstore attestations. */
+export enum SIGNATURE_API_ENDPOINTS {
+  keys = '/-/npm/v1/keys',
+  attestations = '/-/npm/v1/attestations/:spec',
 }
 
 export enum LOGIN_API_ENDPOINTS {
